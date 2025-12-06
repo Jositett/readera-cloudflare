@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "composite": true,
+    "types": ["bun-types"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@readwise/types": ["../../packages/types/src/index.ts"],
+      "@readwise/utils": ["../../packages/utils/src/index.ts"]
+    }
+  },
+  "include": ["src", "scripts"],
+  "exclude": ["dist", "node_modules", "test"]
+}

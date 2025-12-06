@@ -1,0 +1,158 @@
+# ==============================
+# ENVIRONMENT VARIABLES
+# ==============================
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.*.local
+
+# ==============================
+# DEPENDENCIES & PACKAGES
+# ==============================
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Bun
+bun.lockb
+bun.lock
+
+# Package managers
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+
+# ==============================
+# BUILD OUTPUTS
+# ==============================
+# General build outputs
+dist/
+dist-ssr/
+build/
+out/
+output/
+
+# TypeScript
+*.tsbuildinfo
+
+# ==============================
+# CLOUDFLARE & DEPLOYMENT
+# ==============================
+# Cloudflare Workers
+.wrangler/
+wrangler.toml.backup
+.env.wrangler
+
+# D1 Database
+migrations/
+*.db
+*.sqlite
+
+# R2 Buckets
+r2-uploads/
+r2-downloads/
+
+# KV Namespaces
+kv-data/
+
+# ==============================
+# DEVELOPMENT & EDITORS
+# ==============================
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Editor configurations
+.editorconfig
+
+# ==============================
+# LOGS & CACHE
+# ==============================
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.vite/
+
+# ==============================
+# TESTING
+# ==============================
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Test artifacts
+test-results/
+test-output/
+junit.xml
+cypress/
+
+# ==============================
+# TEMPORARY FILES
+# ==============================
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# ==============================
+# MONOREPO SPECIFIC
+# ==============================
+# Turborepo
+.turbo/
+
+# Lerna
+lerna.json
+
+# Changesets
+.changeset/
+
+# ==============================
+# RUNTIME & EXECUTION
+# ==============================
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# OS generated files
+.directory

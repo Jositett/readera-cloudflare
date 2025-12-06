@@ -1,0 +1,93 @@
+name: Verify D1 Dependencies
+
+on: 
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-d1:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'bun'
+          
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+          
+      - name: Clean install
+        run: |
+          bun pm cache rm
+          rm -rf node_modules bun.lockb
+          bun install --force
+          
+      - name: Verify D1 module
+        run: |
+          if [ ! -f "node_modules/drizzle-orm/d1/index.d.ts" ]; then
+            echo "❌ D1 module missing!"
+            exit 1
+          fi
+          echo "✅ D1 module verified"
+          
+      - name: Run D1 verification script
+        run: |
+          bun run verify:d1
+          
+      - name: Type check
+        run: |
+          bun run typecheck
+          
+      - name: Run tests
+        run: |
+          bun test
+
+  deploy-check:
+    runs-on: ubuntu-latest
+    needs: verify-d1
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+          
+      - name: Install dependencies
+        run: |
+          bun install --frozen-lockfile
+          
+      - name: Verify production D1 setup
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          # Test that production environment variables are set
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_D1_DATABASE_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "❌ Production D1 environment variables not set"
+            exit 1
+          fi
+          echo "✅ Production D1 environment verified"
+          
+      - name: Test migration readiness
+        run: |
+          # Verify that migrations can be generated
+          bun run db:generate
+          if [ ! -d "src/db/migrations" ]; then
+            echo "❌ Migrations not generated"
+            exit 1
+          fi
+          echo "✅ Migrations ready"

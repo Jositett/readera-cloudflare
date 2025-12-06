@@ -1,0 +1,62 @@
+{
+  "name": "readwise-monorepo",
+  "type": "module",
+  "private": true,
+  "description": "ReadWise monorepo - A modern reading platform",
+  "packageManager": "bun@1.1.39",
+  "engines": {
+    "bun": ">=1.1.39"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bunx concurrently \"bun run --filter=readwise-api dev\" \"bun run --filter=readwise-web dev\"",
+    "build": "bunx turbo build",
+    "build:api": "bun run --filter=readwise-api build",
+    "build:web": "bun run --filter=readwise-web build",
+    "test": "bunx turbo test",
+    "test:api": "bun run --filter=readwise-api test",
+    "test:web": "bun run --filter=readwise-web test",
+    "lint": "bunx turbo lint",
+    "lint:api": "bun run --filter=readwise-api lint",
+    "lint:web": "bun run --filter=readwise-web lint",
+    "typecheck": "bunx turbo typecheck",
+    "typecheck:api": "bun run --filter=readwise-api typecheck",
+    "typecheck:web": "bun run --filter=readwise-web typecheck",
+    "clean": "bunx rimraf */dist */build */.turbo */node_modules */.wrangler",
+    "install:all": "bun install",
+    "postinstall": "echo 'Skipping changesets generate-types'",
+    "generate:types": "echo 'Skipping changesets generate-types'",
+    "changeset:version": "bunx changesets version",
+    "changeset:publish": "bunx changesets publish",
+    "db:migrate": "bun run --filter=readwise-api db:migrate",
+    "db:studio": "bun run --filter=readwise-api db:studio",
+    "db:seed": "bun run --filter=readwise-api db:seed",
+    "deploy": "bun run --filter=readwise-api deploy",
+    "deploy:prod": "bun run --filter=readwise-api deploy:prod"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.8",
+    "@types/node": "^24.10.1",
+    "bun": "^1.1.39",
+    "concurrently": "^9.0.1",
+    "turbo": "^2.0.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/readwise-cloudflare/readwise-monorepo.git"
+  },
+  "license": "MIT",
+  "author": "ReadWise Team",
+  "keywords": [
+    "reading",
+    "ebooks",
+    "pdf",
+    "epub",
+    "blog",
+    "newsletter",
+    "monorepo"
+  ]
+}

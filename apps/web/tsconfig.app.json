@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/web/tsconfig.app.tsbuildinfo",
+
+    "paths": {
+      "@/*": ["./src/*"],
+      "@readwise/types": ["../../packages/types/src/index.ts"],
+      "@readwise/utils": ["../../packages/utils/src/index.ts"]
+    }
+  },
+  "include": ["src", "build.config.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
+}

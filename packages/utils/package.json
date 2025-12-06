@@ -1,0 +1,27 @@
+{
+  "name": "@readwise/utils",
+  "version": "1.0.0",
+  "description": "Shared utilities for ReadWise monorepo",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun tsc --project tsconfig.json",
+    "dev": "bun tsc --project tsconfig.json --watch",
+    "typecheck": "bun tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@readwise/types": "workspace:^",
+    "date-fns": "^4.1.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
